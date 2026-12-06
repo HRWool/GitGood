@@ -10,9 +10,9 @@
 
 ### Update for AJ Blocker
 
-1. What have I accomplished -
-2. What will I accomplish -
-3. What blockers do I have -
+1. What have I accomplished - Nothing for me to complete during this Sprint.
+2. What will I accomplish - Team up with classmates to discuss the presentation workflow and record the final presentation for submission.
+3. What blockers do I have - None
 
 ### Update for Athena Deese
 
