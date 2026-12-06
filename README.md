@@ -10,7 +10,8 @@
   ### 🗂 Sprint documents (standups + retro): **[Sprint Documents](Sprint%20Documents/)**
   ### ✅ Sprint 1 testing evidence: **[docs/testing-evidence.md](docs/testing-evidence.md)**
   ### 🗄️ Sprint 2 database setup: **[docs/database-setup.md](docs/database-setup.md)** · AI design review: **[docs/ai-design-review.md](docs/ai-design-review.md)**
-  ### 📖 Design story (storyboard + sketches): **https://hrwool.github.io/GitGood/story**
+  ### 🔐 Sprint 3 security analysis (McCumber's Cube): **[docs/security-analysis.md](docs/security-analysis.md)** · Sprint 3 docs: **[Sprint Documents](Sprint%20Documents/Group%207%20Sprint%203%20Documentation.md)** · Final release: **[R4](https://github.com/HRWool/GitGood/releases/tag/R4)**
+### 📖 Design story (storyboard + sketches): **https://hrwool.github.io/GitGood/story**
 
   This is a **clickable prototype** for collecting feedback. Choose a database account, create a new account, or explicitly continue as the Maya demo before opening the app. Regular account sign-in and sign-up use PostgreSQL through `npm start`; passwords are stored as scrypt hashes. Progress (XP, streak, badges) is saved in your browser. On GitHub Pages, only the Maya demo is available because that static site has no database server.
 
