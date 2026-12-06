@@ -54,7 +54,7 @@
 
   function render() {
     $("#chips").innerHTML = all.map((s) =>
-      `<button class="chip ${picked.has(s.id) ? "on" : ""}" data-s="${s.id}">${s.icon} ${s.id}${picked.has(s.id) ? " ✓" : ""}</button>`).join("");
+      `<button class="chip ${picked.has(s.id) ? "on" : ""}" data-s="${escapeHtml(s.id)}">${s.icon} ${escapeHtml(s.id)}${picked.has(s.id) ? " ✓" : ""}</button>`).join("");
     $("#count").textContent = `${picked.size} selected`;
     $("#go").disabled = picked.size === 0;
   }
@@ -72,7 +72,7 @@
     picked.add(all.find((s) => s.id.toLowerCase() === v.toLowerCase()).id);
     $("#custom").value = "";
     render();
-    GG.toast(`✨ “${v}” flagged — we'll add it to your quests`);
+    GG.toast(`✨ “${escapeHtml(v)}” flagged — we'll add it to your quests`);
   });
   $("#go").addEventListener("click", async () => {
     const skills = [...picked];

@@ -4,6 +4,7 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 const students = require("./students");
+const { createLoginLimiter } = require("./login-limiter");
 
 const ROOT = path.join(__dirname, "..");
 const MAX_BODY_BYTES = 10 * 1024;
@@ -81,7 +82,7 @@ function sendError(res, err) {
   }
 }
 
-async function handleApi(prisma, req, res, url) {
+async function handleApi(prisma, limiter, req, res, url) {
   const parts = url.pathname.split("/").filter(Boolean).map(decodeURIComponent); // ["api", ...]
   const method = req.method;
 
@@ -96,7 +97,21 @@ async function handleApi(prisma, req, res, url) {
 
   if (parts[1] === "auth" && parts[2] === "login" && parts.length === 3 && method === "POST") {
     const body = await readJson(req);
-    return sendJson(res, 200, { student: await students.authenticateStudent(prisma, body) });
+    const email = body && typeof body.email === "string" ? body.email : "";
+    const address = req.socket.remoteAddress;
+    const wait = limiter.retryAfter(email, address);
+    if (wait > 0) {
+      res.setHeader("Retry-After", String(wait));
+      throw new HttpError(429, `Too many failed sign-in attempts. Try again in ${Math.ceil(wait / 60)} minute(s).`);
+    }
+    try {
+      const student = await students.authenticateStudent(prisma, body);
+      limiter.recordSuccess(email);
+      return sendJson(res, 200, { student });
+    } catch (err) {
+      if (err instanceof students.AuthenticationError) limiter.recordFailure(email, address);
+      throw err;
+    }
   }
 
   if (parts[1] !== "students") throw new HttpError(404, "Unknown API route.");
@@ -146,11 +161,13 @@ function serveStatic(req, res, url) {
   });
 }
 
-function createServer(prisma) {
+// options.loginLimiter lets tests pass a limiter with a fake clock.
+function createServer(prisma, options = {}) {
+  const limiter = options.loginLimiter || createLoginLimiter();
   return http.createServer((req, res) => {
     const url = new URL(req.url, "http://localhost");
     if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
-      handleApi(prisma, req, res, url).catch((err) => sendError(res, err));
+      handleApi(prisma, limiter, req, res, url).catch((err) => sendError(res, err));
     } else {
       serveStatic(req, res, url);
     }
