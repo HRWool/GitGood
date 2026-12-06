@@ -16,9 +16,9 @@
 
 ### Update for Athena Deese
 
-1. What have I accomplished -
-2. What will I accomplish -
-3. What blockers do I have -
+1. What have I accomplished - I was not told about any work that was done this sprint so I did not accomplish anything.
+2. What will I accomplish - Talk about our progress throughout all of the sprints in the presentation and complete my parts of the work.
+3. What blockers do I have - None.
 
 ### Update for Heidi Wooldridge
 
