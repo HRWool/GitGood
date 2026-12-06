@@ -13,13 +13,13 @@ Related: [Security analysis](../docs/security-analysis.md) · [Sprint 3 standup]
 | 56 new beginner quests across all 8 skills (strings, operators, numbers, conditionals, loops, arrays, I/O); daily quests are random and never repeat the one just finished | #50 / PR #49 | Idol | `js/data.js`, `js/app.js`; pool coverage tests in `tests/daily-quests.test.js` |
 | Security analysis of our own code with McCumber's Cube (6 concerns, 5 observed, 1 potential) | #51 | Heidi | [`docs/security-analysis.md`](../docs/security-analysis.md) |
 | Lock out repeated failed sign-ins (security fix S1): 5 failures in 15 min → 429 + Retry-After | #52 | Heidi | `server/login-limiter.js`, `tests/login-limiter.test.js` |
+| Show custom skill names as text, not HTML (security fix S3, stored XSS) | #53 | AJ | `escapeHtml()` in `js/data.js`, used in `skills.html`, `profile.html`, `home.html`; `tests/escape-html.test.js` |
 | Security issues added to the backlog and prioritized (S2, S4, S5) | #54, #55, #56 | Team | `security` and `priority:*` labels on the board |
+| Sprint 3 reflection and next steps (this document) | #57 | Athena | Sections 4 and 5 below |
 
 ### In progress at the end of the sprint
 | Work | Issue | Owner |
 |---|---|---|
-| Show custom skill names as text, not HTML (security fix S3, stored XSS) | #53 | AJ |
-| Sprint 3 reflection and next steps (this document) | #57 | Athena |
 | Final demo and process presentation videos | #60 | Everyone |
 | R4 tag and release | #59 | Heidi |
 
@@ -28,7 +28,7 @@ At sprint planning we planned to move quests/XP, streaks/badges and sign-in sess
 
 ### Quality evidence
 - `npm run lint`: 0 errors, 0 warnings.
-- `npm test`: 51 tests pass without a database; 58 pass with the local `gitgood_test` database (`TEST_DATABASE_URL` set). After PR #49 merges, Idol's quest pool tests are added on top. `npm test` also works when run from inside the `tests/` folder.
+- `npm test`: 120 tests pass with the local `gitgood_test` database (`TEST_DATABASE_URL` set); without a database the database tests skip and the other 113 pass. Sprint 2 ended with 52 tests. `npm test` also works when run from inside the `tests/` folder.
 
 ## 2. Technical challenges and how we handled them
 1. **Keeping daily quests fresh without breaking existing tests.** Randomizing quest selection could make tests flaky. Idol kept the selection rules testable (one quest per selected skill, never the quest just completed) and added pool coverage tests that check every skill instead of a fixed order.
@@ -48,11 +48,9 @@ At sprint planning we planned to move quests/XP, streaks/badges and sign-in sess
 | Keep the GitHub Pages demo (localStorage) alongside the database version | The public link keeps working for feedback, while `npm start` shows the real database flow. |
 
 ## 4. Sprint reflection
-*(Draft for Athena to edit in the team's words, issue #57.)*
-
 **What went well**
 - The quest pool tripled, so the core daily loop feels much less repetitive.
-- The security review found real problems in our own code, and we fixed the most urgent one with tests.
+- The security review found real problems in our own code, and we fixed the two most urgent ones (sign-in lockout and XSS) with tests.
 - Every change still goes through a branch and a reviewed pull request, with lint and tests passing.
 
 **What needs improvement**
@@ -69,7 +67,6 @@ At sprint planning we planned to move quests/XP, streaks/badges and sign-in sess
 | Priority | Work | Issue |
 |---|---|---|
 | High | Sessions and ownership checks on the profile API (S2) | #54 |
-| High | Finish escaping custom skill names (S3) if not merged by R4 | #53 |
 | Medium | Record quest completions, XP, streaks and badges on the server (S4) | #55 |
 | Medium | HTTPS for any hosted version (S5) | #56 |
 | Medium | Real classrooms and leaderboards from the database (now prototype data) | future |

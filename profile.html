@@ -78,7 +78,7 @@
 
   function drawSkills() {
     $("#skills").innerHTML = state.skills.length
-      ? state.skills.map((s) => `<span class="chip on">${skillIcon(s)} ${s}</span>`).join("")
+      ? state.skills.map((s) => `<span class="chip on">${skillIcon(s)} ${escapeHtml(s)}</span>`).join("")
       : `<span class="small muted">No skills yet — add one!</span>`;
   }
   $("#add-skill").onclick = () => GG.openSheet(`
@@ -96,7 +96,7 @@
         else { state.skills.push(v); GG.save(); }
       } else { state.skills.push(v); GG.save(); }
       drawSkills(); drawPaths();
-      GG.toast(`✨ ${v} added to your quests`);
+      GG.toast(`✨ ${escapeHtml(v)} added to your quests`);
     };
     sh.querySelectorAll("[data-s]").forEach((b) => (b.onclick = () => add(b.dataset.s)));
     sh.querySelector("#cs").onsubmit = (e) => { e.preventDefault(); add(e.target.querySelector("input").value.trim()); };
@@ -125,7 +125,7 @@
   function drawPaths() {
     $("#paths").innerHTML = (state.skills.length ? state.skills : ["Python"]).map((s) => {
       const [d, t, name] = PATHS[s] || [0, 10, s + " Starter"];
-      return `<div><div class="row between small"><b>${skillIcon(s)} ${name}</b><span class="muted">${d}/${t} lessons</span></div><div class="bar" style="margin-top:6px"><span data-w="${Math.round(d / t * 100)}"></span></div></div>`;
+      return `<div><div class="row between small"><b>${skillIcon(s)} ${escapeHtml(name)}</b><span class="muted">${d}/${t} lessons</span></div><div class="bar" style="margin-top:6px"><span data-w="${Math.round(d / t * 100)}"></span></div></div>`;
     }).join("");
     GG.animateBars($("#paths"));
   }

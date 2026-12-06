@@ -1226,3 +1226,9 @@ function dailyQuestsFor(skills, max = 3, excludeId = null, random = Math.random)
     .filter(Boolean)
     .slice(0, max);
 }
+
+// Security fix S3 (#53): text a student types (custom skill names) is escaped before it is
+// put into HTML, so a name like <svg onload=alert(1)> shows as text instead of running.
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+}
